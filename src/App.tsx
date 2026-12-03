@@ -38,6 +38,8 @@ export default function App() {
       <h1>Art Gallery</h1>
 
       <Routes>
+        <Route path="/" element={<ArtGalleryList artworks={data} />} />
+
         <Route
           path="/art-pieces"
           element={<ArtGalleryList artworks={data} />}
