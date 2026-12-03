@@ -4,6 +4,7 @@ import useSWR from "swr";
 import { ArtGalleryList } from "./components/ArtGalleryList";
 import ArtPieceDetails from "./Components/ArtPieceDetails/ArtPieceDetails";
 import { Routes, Route } from "react-router";
+import { Spotlight } from "./components/Spotlight";
 
 const URL = "https://example-apis.vercel.app/api/art";
 
@@ -36,9 +37,8 @@ export default function App() {
   return (
     <main>
       <h1>Art Gallery</h1>
-
-      <Routes>
-        <Route path="/" element={<ArtGalleryList artworks={data} />} />
+       <Routes>
+        <Route path="/" element={<Spotlight artworks={data} />} />
 
         <Route
           path="/art-pieces"
