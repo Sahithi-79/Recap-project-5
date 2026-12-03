@@ -1,5 +1,6 @@
 import { useNavigate, useParams } from "react-router";
 import useSWR from "swr";
+import Comments from "../Comments/Comments";
 
 // 1. API URL
 const API_URL = "https://example-apis.vercel.app/api/art";
@@ -62,6 +63,10 @@ export default function ArtPieceDetails() {
       <p>Artist: {artPiece.artist}</p>
       <p>Year: {artPiece.year}</p>
       <p>Genre: {artPiece.genre}</p>
+
+      <ColorPalette colors={artPiece.colors} />
+
+      <Comments comments={[]} />
     </section>
   );
 }
