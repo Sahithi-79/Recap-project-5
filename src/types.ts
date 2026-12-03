@@ -4,3 +4,8 @@ export type ArtPiece = {
     name: string;
     imageSource: string;
 }
+
+export type ArtPieceInfo = {
+    slug : string;
+    isFavorite : boolean;
+}
