@@ -1,11 +1,15 @@
 import "./styles.css";
-import type { ArtPiece } from "./types.ts";
+import { useState } from "react";
+import type { ArtPiece, ArtPieceInfo } from "./types.ts";
 import useSWR from "swr";
-import { ArtGalleryList } from "./components/ArtGalleryList";
+import { ArtGalleryList } from "./Components/ArtGalleryList";
 import ArtPieceDetails from "./Components/ArtPieceDetails/ArtPieceDetails";
 import { Routes, Route } from "react-router";
 import { Spotlight } from "./components/Spotlight";
 import { Navigation } from "./components/Navigation";
+
+import { Favorites } from "./Components/Favorites";
+
 
 const URL = "https://example-apis.vercel.app/api/art";
 
@@ -22,6 +26,21 @@ async function fetcher(url: string): Promise<ArtPiece[]> {
 
 export default function App() {
   const { data, isLoading, error } = useSWR(URL, fetcher);
+  const [artPiecesInfo, setArtPiecesInfo] = useState<ArtPieceInfo[]>([]);
+
+  function handleToggleFavorite(slug: string) {
+    setArtPiecesInfo((prevInfo) => {
+      const existing = prevInfo.find((item) => item.slug === slug);
+      if (existing) {
+        return prevInfo.map((item) =>
+          item.slug === slug
+            ? { ...item, isFavorite: !item.isFavorite }
+            : item
+        );
+      }
+      return [...prevInfo, { slug, isFavorite: true }];
+    });
+  }
 
   if (isLoading) {
     return <p>Loading artwork...</p>;
@@ -38,12 +57,18 @@ export default function App() {
   return (
     <main>
       <h1>Art Gallery</h1>
-       <Routes>
+      <Routes>
         <Route path="/" element={<Spotlight artworks={data} />} />
 
         <Route
           path="/art-pieces"
-          element={<ArtGalleryList artworks={data} />}
+          element={
+            <ArtGalleryList
+              artworks={data}
+              artPiecesInfo={artPiecesInfo}
+              onToggleFavorite={handleToggleFavorite}
+            />
+          }
         />
 
         <Route
@@ -57,7 +82,18 @@ export default function App() {
         />
 
         
+      <Route
+          path="/favorites"
+          element={
+            <Favorites
+              artworks={data}
+              artPiecesInfo={artPiecesInfo}
+              onToggleFavorite={handleToggleFavorite}
+            />
+          }
+        />
       </Routes>
+
       <Navigation />
     </main>
   );
