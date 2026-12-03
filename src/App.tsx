@@ -5,9 +5,11 @@ import useSWR from "swr";
 import { ArtGalleryList } from "./Components/ArtGalleryList";
 import ArtPieceDetails from "./Components/ArtPieceDetails/ArtPieceDetails";
 import { Routes, Route } from "react-router";
-import { Spotlight } from "./Components/Spotlight";
+import { Spotlight } from "./components/Spotlight";
+import { Navigation } from "./components/Navigation";
+
 import { Favorites } from "./Components/Favorites";
-import { Navigation } from "./Components/Navigation";
+
 
 const URL = "https://example-apis.vercel.app/api/art";
 
@@ -75,6 +77,12 @@ export default function App() {
         />
 
         <Route
+          path="*"
+          element={<p>Page not found</p>}
+        />
+
+        
+      <Route
           path="/favorites"
           element={
             <Favorites
