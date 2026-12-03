@@ -3,6 +3,7 @@ import type { ArtPiece } from "./types.ts";
 import useSWR from "swr";
 import { ArtGalleryList } from "./components/ArtGalleryList";
 import { Routes, Route } from "react-router";
+import { Spotlight } from "./components/Spotlight";
 
 const URL = "https://example-apis.vercel.app/api/art";
 async function fetcher(url: string): Promise<ArtPiece[]> {
@@ -29,6 +30,7 @@ export default function App() {
     <main>
       <h1>Art Gallery</h1>
         <Routes>
+          <Route path="/" element={<Spotlight artworks={data} />} />
           <Route path="/art-pieces" element={<ArtGalleryList artworks={data} />} />
         </Routes>
     </main>

@@ -17,7 +17,7 @@ export function Spotlight({ artworks }: SpotlightProps) {
             return <p>No artwork available</p>
     }
     return (
-        <section>
+        <section className="art-piece spotlight">
             <img src={selectedArtwork.imageSource} alt={selectedArtwork.name}></img>
             <p>{selectedArtwork.artist}</p>
         </section>
