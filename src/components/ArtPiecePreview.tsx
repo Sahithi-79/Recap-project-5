@@ -1,14 +1,20 @@
 import type { ArtPiece } from "../types.ts";
+import { Link } from "react-router";
 
 type ArtPiecePreviewProps = {
-    artwork: ArtPiece;
-}
+  artwork: ArtPiece;
+};
 
 export function ArtPiecePreview({ artwork }: ArtPiecePreviewProps) {
-    return (
+  return (
     <article className="art-piece">
-        <img src={artwork.imageSource} alt={artwork.name}></img>
-        <h2>"{artwork.name}" by {artwork.artist}</h2>
-        <p></p>
-    </article>)
+      <Link to={`/art-pieces/${artwork.slug}`}>
+        <img src={artwork.imageSource} alt={artwork.name} />
+        <h2>
+          "{artwork.name}" by {artwork.artist}
+        </h2>
+      </Link>
+      <p></p>
+    </article>
+  );
 }
