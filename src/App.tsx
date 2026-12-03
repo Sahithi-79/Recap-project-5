@@ -5,6 +5,7 @@ import { ArtGalleryList } from "./components/ArtGalleryList";
 import ArtPieceDetails from "./Components/ArtPieceDetails/ArtPieceDetails";
 import { Routes, Route } from "react-router";
 import { Spotlight } from "./components/Spotlight";
+import { Navigation } from "./components/Navigation";
 
 const URL = "https://example-apis.vercel.app/api/art";
 
@@ -49,7 +50,13 @@ export default function App() {
           path="/art-pieces/:slug"
           element={<ArtPieceDetails artworks={data} />}
         />
+
+        <Route
+          path="*"
+          element={<p>Page not found</p>}
+        />
       </Routes>
+      <Navigation />
     </main>
   );
 }

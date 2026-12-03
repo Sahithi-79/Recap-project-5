@@ -25,19 +25,26 @@ nav {
   left: 0;
   display: flex;
   justify-content: center;
-  gap: 1.5rem;
-  padding: 1rem;
+  gap: 0rem;
+  padding: 0rem;
   background: #222;
 }
 
 nav a {
-  color: #ccc;
+  color: #000;
   text-decoration: none;
+  text-align: center;
+  padding: 1rem;
+  background-color: #ced4da;
+  border: 1px solid #333;
+  flex: 1;
 }
 
 nav a.active {
   color: white;
   text-decoration: underline;
+  background-color: #868e96;
+  color: #000;
 }
 
 .art-list {
