@@ -1,5 +1,5 @@
-import type { ArtPiece, ArtPieceInfo } from "../types.ts";
-import { ArtGalleryList } from "./ArtGalleryList";
+import type { ArtPiece, ArtPieceInfo } from "../types.js";
+import { ArtGalleryList } from "./ArtGalleryList.js";
 
 type FavoritesProps = {
   artworks: ArtPiece[];

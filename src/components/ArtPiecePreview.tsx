@@ -1,6 +1,6 @@
-import type { ArtPiece } from "../types.ts";
+import type { ArtPiece } from "../types.js";
 import { Link } from "react-router";
-import { FavoriteButton } from "./FavoriteButton";
+import { FavoriteButton } from "./FavoriteButton.js";
 
 type ArtPiecePreviewProps = {
   artwork: ArtPiece;
