@@ -1,4 +1,5 @@
 import { ArtPiece } from "../types";
+import { useState } from "react";
 
 function getRandomArtwork(artworks: ArtPiece[]): ArtPiece | undefined {
     const artworksLength = artworks.length;
@@ -11,7 +12,7 @@ type SpotlightProps = {
 }
 
 export function Spotlight({ artworks }: SpotlightProps) {
-    const selectedArtwork = getRandomArtwork(artworks);
+    const [selectedArtwork] = useState(() => getRandomArtwork(artworks));;
         if (!selectedArtwork) {
             return <p>No artwork available</p>
     }
