@@ -5,11 +5,10 @@ import useSWR from "swr";
 import { ArtGalleryList } from "./Components/ArtGalleryList";
 import ArtPieceDetails from "./Components/ArtPieceDetails/ArtPieceDetails";
 import { Routes, Route } from "react-router";
-import { Spotlight } from "./components/Spotlight";
-import { Navigation } from "./components/Navigation";
+import { Spotlight } from "./Components/Spotlight";
+import { Navigation } from "./Components/Navigation";
 
 import { Favorites } from "./Components/Favorites";
-
 
 const URL = "https://example-apis.vercel.app/api/art";
 
@@ -33,9 +32,7 @@ export default function App() {
       const existing = prevInfo.find((item) => item.slug === slug);
       if (existing) {
         return prevInfo.map((item) =>
-          item.slug === slug
-            ? { ...item, isFavorite: !item.isFavorite }
-            : item
+          item.slug === slug ? { ...item, isFavorite: !item.isFavorite } : item
         );
       }
       return [...prevInfo, { slug, isFavorite: true }];
@@ -76,13 +73,9 @@ export default function App() {
           element={<ArtPieceDetails artworks={data} />}
         />
 
-        <Route
-          path="*"
-          element={<p>Page not found</p>}
-        />
+        <Route path="*" element={<p>Page not found</p>} />
 
-        
-      <Route
+        <Route
           path="/favorites"
           element={
             <Favorites
