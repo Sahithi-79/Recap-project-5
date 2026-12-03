@@ -5,8 +5,8 @@ import useSWR from "swr";
 import { ArtGalleryList } from "./Components/ArtGalleryList";
 import ArtPieceDetails from "./Components/ArtPieceDetails/ArtPieceDetails";
 import { Routes, Route } from "react-router";
-import { Favorites } from "./Components/Favorites";
 import { Spotlight } from "./Components/Spotlight";
+import { Favorites } from "./Components/Favorites";
 import { Navigation } from "./Components/Navigation";
 
 const URL = "https://example-apis.vercel.app/api/art";
@@ -22,10 +22,8 @@ async function fetcher(url: string): Promise<ArtPiece[]> {
   return apiResult;
 }
 
-
 export default function App() {
   const { data, isLoading, error } = useSWR(URL, fetcher);
-
   const [artPiecesInfo, setArtPiecesInfo] = useState<ArtPieceInfo[]>([]);
 
   function handleToggleFavorite(slug: string) {
@@ -41,6 +39,7 @@ export default function App() {
       return [...prevInfo, { slug, isFavorite: true }];
     });
   }
+
   if (isLoading) {
     return <p>Loading artwork...</p>;
   }
@@ -56,21 +55,26 @@ export default function App() {
   return (
     <main>
       <h1>Art Gallery</h1>
-       <Routes>
+      <Routes>
         <Route path="/" element={<Spotlight artworks={data} />} />
 
         <Route
           path="/art-pieces"
-          element={<ArtGalleryList artworks={data} />}
-          artPiecesInfo={artPiecesInfo}
-          onToggleFavorite={handleToggleFavorite}
+          element={
+            <ArtGalleryList
+              artworks={data}
+              artPiecesInfo={artPiecesInfo}
+              onToggleFavorite={handleToggleFavorite}
+            />
+          }
         />
 
         <Route
           path="/art-pieces/:slug"
           element={<ArtPieceDetails artworks={data} />}
         />
-          <Route
+
+        <Route
           path="/favorites"
           element={
             <Favorites
@@ -81,7 +85,7 @@ export default function App() {
           }
         />
       </Routes>
-    
+
       <Navigation />
     </main>
   );
