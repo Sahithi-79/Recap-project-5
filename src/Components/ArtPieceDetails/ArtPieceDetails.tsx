@@ -1,6 +1,7 @@
 import { useNavigate, useParams } from "react-router";
 import useSWR from "swr";
 import Comments from "../Comments/Comments";
+import ColorPalette from "../ColorPalette/ColorPalette";
 
 // 1. API URL
 const API_URL = "https://example-apis.vercel.app/api/art";
@@ -22,6 +23,7 @@ type ArtPiece = {
   year: string;
   genre: string;
   imageSource: string;
+  colors: string[];
 };
 
 // 4. Details page component
@@ -66,7 +68,7 @@ export default function ArtPieceDetails() {
 
       <ColorPalette colors={artPiece.colors} />
 
-      <Comments comments={[]} />
+      <Comments slug={artPiece.slug} />
     </section>
   );
 }
