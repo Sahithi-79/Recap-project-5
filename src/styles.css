@@ -132,19 +132,31 @@ nav a.active {
   max-width: 24rem;
 }
 
+/* Color Palette */
 .palette {
-  margin-top: 2rem;
+  margin: 2.5rem 0;
+}
+
+.palette h2 {
+  margin-bottom: 1.2rem;
 }
 
 .palette-colors {
   display: flex;
-  gap: 1rem;
+  align-items: center;
   flex-wrap: wrap;
+  gap: 1.2rem;
 }
 
 .color-swatch {
-  width: 50px;
-  height: 50px;
+  width: 58px;
+  height: 58px;
   border-radius: 50%;
-  border: 1px solid #ccc;
+  border: 3px solid #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  transition: transform 0.2s ease;
+}
+
+.color-swatch:hover {
+  transform: scale(1.12);
 }
