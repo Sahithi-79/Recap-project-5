@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import CommentForm from "./CommentForm";
 
@@ -12,18 +13,10 @@ type CommentsProps = {
 };
 
 export default function Comments({ slug }: CommentsProps) {
-  const [commentList, setCommentList] = useState<ArtPieceComment[]>([]);
-
-  // Load comments for this artwork
-  useEffect(() => {
+  const [commentList, setCommentList] = useState<ArtPieceComment[]>(() => {
     const savedComments = localStorage.getItem(`comments-${slug}`);
-
-    if (savedComments) {
-      setCommentList(JSON.parse(savedComments));
-    } else {
-      setCommentList([]);
-    }
-  }, [slug]);
+    return savedComments ? JSON.parse(savedComments) : [];
+  });
 
   // Save comments whenever the list changes
   useEffect(() => {
@@ -63,3 +56,4 @@ export default function Comments({ slug }: CommentsProps) {
     </section>
   );
 }
+

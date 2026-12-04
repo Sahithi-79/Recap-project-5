@@ -31,7 +31,7 @@ export default function ArtPieceDetails({ artworks }: ArtPieceDetailsProps) {
 
       <ColorPalette colors={artPiece.colors} />
 
-      <Comments slug={artPiece.slug} />
+      <Comments key={artPiece.slug} slug={artPiece.slug} />
     </section>
   );
 }
