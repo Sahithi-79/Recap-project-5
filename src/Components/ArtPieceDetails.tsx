@@ -1,7 +1,7 @@
 import { useNavigate, useParams } from "react-router";
-import type { ArtPiece } from "../../types";
-import Comments from "../Comments/Comments";
-import ColorPalette from "../ColorPalette/ColorPalette";
+import type { ArtPiece } from "../types.js";
+import Comments from "./Comments/Comments";
+import ColorPalette from "./ColorPalette/ColorPalette";
 
 type ArtPieceDetailsProps = {
   artworks: ArtPiece[];

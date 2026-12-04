@@ -3,7 +3,7 @@ import { useState } from "react";
 import type { ArtPiece, ArtPieceInfo } from "./types.ts";
 import useSWR from "swr";
 import { ArtGalleryList } from "./Components/ArtGalleryList";
-import ArtPieceDetails from "./Components/ArtPieceDetails/ArtPieceDetails";
+import ArtPieceDetails from "./Components/ArtPieceDetails";
 import { Routes, Route } from "react-router";
 import { Spotlight } from "./Components/Spotlight";
 import { Navigation } from "./Components/Navigation";
