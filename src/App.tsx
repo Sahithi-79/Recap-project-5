@@ -1,5 +1,5 @@
 import "./styles.css";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { ArtPiece, ArtPieceInfo } from "./types.ts";
 import useSWR from "swr";
 import { ArtGalleryList } from "./Components/ArtGalleryList";
@@ -11,6 +11,7 @@ import { Navigation } from "./Components/Navigation";
 import { Favorites } from "./Components/Favorites";
 
 const URL = "https://example-apis.vercel.app/api/art";
+const FavoritesStorageKey = "art-pieces-info";
 
 async function fetcher(url: string): Promise<ArtPiece[]> {
   const response = await fetch(url);
@@ -25,7 +26,18 @@ async function fetcher(url: string): Promise<ArtPiece[]> {
 
 export default function App() {
   const { data, isLoading, error } = useSWR(URL, fetcher);
-  const [artPiecesInfo, setArtPiecesInfo] = useState<ArtPieceInfo[]>([]);
+const [artPiecesInfo, setArtPiecesInfo] = useState<ArtPieceInfo[]>(() => {
+  try {
+    const saved = localStorage.getItem(FavoritesStorageKey);
+    return saved ? JSON.parse(saved) : [];
+  } catch {
+    return [];
+  }
+});
+
+useEffect(() => {
+  localStorage.setItem(FavoritesStorageKey, JSON.stringify(artPiecesInfo));
+}, [artPiecesInfo]);
 
   function handleToggleFavorite(slug: string) {
     setArtPiecesInfo((prevInfo) => {
