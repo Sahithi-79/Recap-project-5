@@ -55,8 +55,12 @@ export default function App() {
     <main>
       <h1>Art Gallery</h1>
       <Routes>
-        <Route path="/" element={<Spotlight artworks={data} />} />
-
+        <Route path="/" element={<Spotlight artworks={data} 
+        artPiecesInfo={artPiecesInfo}
+          onToggleFavorite={handleToggleFavorite}
+    />
+        } />
+    
         <Route
           path="/art-pieces"
           element={
